@@ -1,0 +1,27 @@
+{
+  "name": "PrintPDF Development Environment",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/printpdf",
+
+  // "postCreateCommand": "bash .devcontainer/post-create.sh",
+  
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "typescript.tsdk": "node_modules/typescript/lib"
+      },
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-typescript-next",
+        "dsznajder.es7-react-js-snippets",
+        "formulahendry.auto-rename-tag"
+      ]
+    }
+  },
+
+  "forwardPorts": [3000, 3001, 5173, 27017],
+
+  "remoteUser": "root"
+}

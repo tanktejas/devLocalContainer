@@ -1,0 +1,10 @@
+{
+  "partitions": [
+    {
+      "topic": "usertemplates.printpdf.usertemplates",
+      "partition": 0,
+      "offset": 19
+    }
+  ],
+  "version": 1
+}

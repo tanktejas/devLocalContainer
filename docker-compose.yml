@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  app:
+    build: 
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - ..:/workspaces/printpdf:cached
+      - node_modules:/workspaces/printpdf/node_modules
+      - auth_node_modules:/workspaces/printpdf/Auth_backend/node_modules
+      - mcp_node_modules:/workspaces/printpdf/mcpbackend/node_modules
+      - backend_node_modules:/workspaces/printpdf/backend/node_modules
+      
+    command: sleep infinity
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://db:27017
+      - VITE_AUTH_API_URL=http://localhost:3000
+      - VITE_MCP_API_URL=http://localhost:3001
+    
+    # Overrides default command so things don't shut down after the process ends.
+    network_mode: service:db
+
+  db:
+    image: mongo:latest
+    restart: unless-stopped
+    volumes:
+      - mongodb-data:/data/db
+    # Uncomment to change startup options
+    # environment:
+    #  MONGO_INITDB_ROOT_USERNAME: root
+    #  MONGO_INITDB_ROOT_PASSWORD: example
+    
+    # Add "forwardPorts": ["27017"] to **devcontainer.json** to forward MongoDB locally.
+    # (Note: This is not needed if network_mode: service:db is set)
+
+volumes:
+  mongodb-data:
+  node_modules:
+  auth_node_modules:
+  mcp_node_modules:
+  backend_node_modules:
